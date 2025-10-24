@@ -300,8 +300,10 @@ class MissingWMO(MissingAny):
         return cond0 | cond1 | cond2
 
     @staticmethod
+    @staticmethod
     def validate(nm, nc):
-        return nm < 31 and nc < 31
+        """Return whether or not options arguments are valid."""
+        return isinstance(nm, int) and isinstance(nc, int) and nm > 0 and nc > 0
 
 
 @register_missing_method("pct")
